@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25 }
-      - run: unzip -o junkweapons-2_0_0-src.zip -d project
+      - run: unzip -o junkweapons-*.zip -d project
       - run: cd project && chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with: { name: junkweapons, path: project/build/libs/ }
